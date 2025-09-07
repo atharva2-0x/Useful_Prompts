@@ -1,0 +1,112 @@
+Context:
+
+The user aims to streamline their Java-based Cucumber automation project by generating new Cucumber feature files, step definitions, and supporting Java functions while adhering to several critical principles: descriptive Cucumber step wording, code reusability by leveraging existing steps and definitions, and avoidance of redundant function creation. The objective is to maintain a clean, maintainable, and efficient codebase, reducing the likelihood of errors arising from duplicated logic and inconsistent step implementations.
+
+Approach:
+
+This task requires a multi-faceted approach centered on analysis, generation, and optimization. Here's a breakdown of the process:
+
+Requirement Analysis: Thoroughly understand the user's request for generating three Java files. Clearly define the expected structure and content of each file: Cucumber feature file (with descriptive steps), Java step definition file, and Java function file.
+
+Knowledge Base Construction: Establish a representation of the existing codebase. This includes:
+
+Existing Cucumber Steps: Compile a list of all previously defined Cucumber steps and their associated patterns (e.g., regular expressions). This could be done through parsing existing feature files and step definition files.
+Existing Step Definitions: Map each Cucumber step to its corresponding Java method in the step definition classes. This requires parsing the step definition files and identifying the annotations (e.g., @Given, @When, @Then) that link steps to methods.
+Existing Java Functions: Document all existing Java functions available for automation. This involves parsing relevant Java files and extracting function signatures, descriptions (if available via Javadoc or comments), and potentially even code snippets to understand their purpose.
+Descriptive Step Generation: Design a strategy for generating descriptive Cucumber steps.
+
+Natural Language Processing (NLP): Consider utilizing NLP techniques to transform user input (requirements or specifications) into more readable and descriptive Cucumber steps. For instance, map technical terms to more user-friendly phrasing. This will likely involve a manually curated dictionary or a simple translation table.
+Step Selection Heuristics: Develop rules for choosing appropriate existing steps or prompting for new steps. For example, if the generated step's semantic meaning is within a defined similarity threshold to an existing step, re-use the existing step. Define a clear policy on when to add new steps vs. reuse existing ones.
+Step Definition Mapping: After a Cucumber step is generated (either new or existing), determine the appropriate step definition.
+
+Existing Mapping Lookup: First, check if the generated step already has a mapped step definition. If so, reuse it.
+New Mapping Generation: If no mapping exists, generate a new step definition that calls the relevant Java functions. Ensure the new step definition follows consistent naming conventions and annotation patterns.
+Function Generation and Reuse: When a new step definition requires functionalities not already present, this stage focuses on generating or reusing Java functions.
+
+Function Signature Matching: Search for existing Java functions that match the required functionality based on signature and/or semantic meaning. Use techniques such as fuzzy matching on function names, parameter types, and return types.
+Code Generation for New Functions: If no suitable function exists, generate a new Java function. Employ code generation best practices:
+Descriptive Naming: Use clear and descriptive function names that reflect the function's purpose.
+Javadoc Documentation: Generate Javadoc comments to document the function's parameters, return value, and purpose.
+Error Handling: Include appropriate error handling within the function.
+Parameter Validation: Validate function parameters to ensure they are within acceptable ranges.
+Code Formatting and Style: After generating the code, ensure it adheres to a consistent coding style using a code formatter (e.g., Google Java Format or checkstyle).
+
+Documentation and Logging: Include comments within the generated code to explain the logic. Add logging statements for debugging and monitoring purposes.
+
+Response Format:
+
+The response should generate three separate Java-related file contents, each prefixed with a filename and a description.
+
+### Feature File:  MyNewFeature.feature ###
+# Description: This feature file outlines the scenario for [brief scenario description]
+```gherkin
+Feature: [Feature Name]
+    Scenario: [Scenario Name]
+        Given [Step 1 - Descriptive Step]
+        When [Step 2 - Descriptive Step]
+        Then [Step 3 - Descriptive Step]
+
+### Step Definition File: MyNewFeatureSteps.java ###
+// Description: This file contains the step definitions for MyNewFeature.feature
+import io.cucumber.java.en.*;
+import org.junit.Assert;
+
+public class MyNewFeatureSteps {
+
+    @Given("[Step 1 - Descriptive Step]")
+    public void step1() {
+        // Call to existing or newly generated Java function
+        MyFunctions.myExistingFunction();
+    }
+
+    @When("[Step 2 - Descriptive Step]")
+    public void step2() {
+       //Call to an existing function or newly generate function
+    }
+
+    @Then("[Step 3 - Descriptive Step]")
+    public void step3() {
+       //Call to an existing function or newly generate function
+       //Asserts and Validation
+    }
+}
+
+### Java Functions File: MyFunctions.java ###
+// Description: This file contains utility functions used in the automation scripts.
+
+public class MyFunctions {
+
+    public static void myExistingFunction() {
+        // Existing Function Logic
+        System.out.println("Executing existing function");
+    }
+
+    /**
+     * Performs [Action].
+     * @param param1 [Description of param1]
+     * @return [Description of return value]
+     */
+    public static boolean newGeneratedFunction(String param1) {
+        // Newly generated function logic
+        return true;
+    }
+}
+
+Instructions:
+
+High-Quality Standards: The generated code must be syntactically correct, compile without errors, and adhere to best practices for Java and Cucumber development.
+Descriptive Steps: Cucumber steps should be easily understandable by non-technical stakeholders. Prioritize clear and concise wording.
+Code Reusability: The primary goal is to maximize code reuse. Implement robust mechanisms to identify and leverage existing steps, step definitions, and functions.
+Error Handling: Include try-catch blocks where appropriate to handle potential exceptions. Implement proper logging to track errors and provide debugging information.
+Flexibility: The solution should be flexible enough to handle a variety of scenarios and requirements. Consider using configuration files or command-line arguments to customize the generation process.
+Documentation: All generated code must be properly documented with Javadoc comments. Explain the purpose of each class, method, and variable.
+Edge Cases: Handle potential edge cases gracefully. For example:
+What happens if no existing steps/definitions/functions match the required functionality?
+How to handle ambiguous step definitions (multiple definitions matching the same step)?
+How to deal with different data types in parameters and return values?
+Constraints: Assume that access to the existing codebase is available for parsing and analysis. Consider limitations in computational resources and processing time.
+Naming Conventions: Adhere to consistent naming conventions for classes, methods, and variables (e.g., camelCase for variables and methods, PascalCase for classes).
+Step Definition Annotations: Use appropriate Cucumber annotations (@Given, @When, @Then, @And, @But) for step definitions.
+Testing: The generated code must be testable. Ensure that unit tests can be written to verify the functionality of the generated functions.
+Idempotency: Running the generation process multiple times with the same input should ideally produce the same output (unless the existing codebase has changed).
+This improved prompt provides a more comprehensive and structured approach to the original request. It focuses on delivering a robust, maintainable, and efficient solution by emphasizing code reuse, descriptive steps, and best practices in Java and Cucumber development.
